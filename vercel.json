@@ -1,0 +1,15 @@
+{
+  "version": 2,
+  "builds": [
+    { "src": "backend/api/**/*.js", "use": "@vercel/node" },
+    { "src": "frontend/**", "use": "@vercel/static" }
+  ],
+  "routes": [
+    { "src": "^/api/auth/login$", "dest": "/backend/api/auth/login.js" },
+    { "src": "^/api/total-logistic/convert-csv-ipsi$", "dest": "/backend/api/total-logistic/convert-csv-ipsi.js" },
+    { "src": "^/api/total-logistic/convert-csv$", "dest": "/backend/api/total-logistic/convert-csv.js" },
+    { "src": "^/api/total-logistic/convert-aes-csv$", "dest": "/backend/api/total-logistic/convert-aes-csv.js" },
+    { "src": "^/$", "dest": "/frontend/index.html" },
+    { "src": "^/(.*)$", "dest": "/frontend/$1" }
+  ]
+}

@@ -1,0 +1,78 @@
+<div class="main">
+
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>Conversor Csv</mat-card-title>
+      <mat-card-subtitle>Seleccione el csv a convertir</mat-card-subtitle>
+
+    </mat-card-header>
+    <mat-card-content>
+
+      <div *ngIf="file?.name" class="file-selected">
+        <div>
+          <p>Fichero seleccionado</p>
+        </div>
+        <div>
+          <p>{{file.name}}</p>
+        </div>
+        <div>
+          <button mat-raised-button color="primary" (click)="convert()">Convertir</button>
+        </div>
+        <div>
+          <button mat-raised-button color="accent" (click)="convertIpsi()">Generar IPSI</button>
+        </div>
+      </div>
+      <mat-divider></mat-divider>
+    </mat-card-content>
+    <mat-card-actions>
+
+      <input
+        type="file"
+        accept=".csv"
+        style="display: none"
+        (change)="onFileSelect($event)"
+        #hiddenfileinput
+      />
+      <button mat-button (click)="hiddenfileinput.click()">Seleccionar CSV</button>
+    </mat-card-actions>
+  </mat-card>
+  <h1></h1>
+
+
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>Aes - csv</mat-card-title>
+      <mat-card-subtitle>Seleccione el fichero aes a convertir</mat-card-subtitle>
+
+    </mat-card-header>
+    <mat-card-content>
+
+      <div *ngIf="fileAes?.name" class="file-selected">
+        <div>
+          <p>Fichero seleccionado</p>
+        </div>
+        <div>
+          <p>{{fileAes.name}}</p>
+        </div>
+        <div>
+          <button mat-raised-button color="primary" (click)="convertAes()">Convertir</button>
+        </div>
+      </div>
+      <mat-divider></mat-divider>
+    </mat-card-content>
+    <mat-card-actions>
+
+      <input
+        type="file"
+        accept=".aes"
+        style="display: none"
+        (change)="onFileAesSelect($event)"
+        #hiddenfileinputAes
+      />
+      <button mat-button (click)="hiddenfileinputAes.click()">Seleccionar AES</button>
+    </mat-card-actions>
+  </mat-card>
+
+
+
+</div>

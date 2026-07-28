@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Total Logistic - Acceso</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="login-container">
+    <div class="card">
+      <div class="card-header">
+        <h1>Total Logistic</h1>
+        <p>Introduzca sus credenciales para acceder</p>
+      </div>
+      <div class="card-content">
+        <form id="login-form">
+          <label for="username">Usuario</label>
+          <input type="text" id="username" name="username" autocomplete="username" required />
+
+          <label for="password">Contraseña</label>
+          <input type="password" id="password" name="password" autocomplete="current-password" required />
+
+          <button type="submit" class="btn btn-primary">Entrar</button>
+        </form>
+        <p id="login-error" class="error" hidden></p>
+      </div>
+    </div>
+  </div>
+  <script src="js/login.js"></script>
+</body>
+</html>

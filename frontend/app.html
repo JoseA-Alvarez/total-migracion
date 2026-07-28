@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Total Logistic - Conversor</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="main">
+    <div class="top-bar">
+      <span id="user-label"></span>
+      <button id="logout-btn" class="link-button">Cerrar sesion</button>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h2>Conversor Csv</h2>
+        <p>Seleccione el csv a convertir</p>
+      </div>
+      <div class="card-content">
+        <div id="file-selected" class="file-selected" hidden>
+          <div><p>Fichero seleccionado</p></div>
+          <div><p id="file-name"></p></div>
+          <div><button id="convert-btn" class="btn btn-primary">Convertir</button></div>
+          <div><button id="convert-ipsi-btn" class="btn btn-accent">Generar IPSI</button></div>
+        </div>
+        <hr />
+      </div>
+      <div class="card-actions">
+        <input type="file" accept=".csv" id="file-input" hidden />
+        <button id="select-file-btn" class="btn">Seleccionar CSV</button>
+      </div>
+    </div>
+
+    <h1></h1>
+
+    <div class="card">
+      <div class="card-header">
+        <h2>Aes - csv</h2>
+        <p>Seleccione el fichero aes a convertir</p>
+      </div>
+      <div class="card-content">
+        <div id="file-aes-selected" class="file-selected" hidden>
+          <div><p>Fichero seleccionado</p></div>
+          <div><p id="file-aes-name"></p></div>
+          <div><button id="convert-aes-btn" class="btn btn-primary">Convertir</button></div>
+        </div>
+        <hr />
+      </div>
+      <div class="card-actions">
+        <input type="file" accept=".aes" id="file-aes-input" hidden />
+        <button id="select-file-aes-btn" class="btn">Seleccionar AES</button>
+      </div>
+    </div>
+
+    <p id="status-message" class="status" hidden></p>
+  </div>
+  <script src="js/app.js"></script>
+</body>
+</html>
