@@ -7,54 +7,65 @@
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
-  <div class="main">
-    <div class="top-bar">
+  <header class="app-header">
+    <img src="images/logo.jpg" alt="Total Logistic Logo" class="header-logo" />
+    <div class="header-actions">
       <span id="user-label"></span>
-      <button id="logout-btn" class="link-button">Cerrar sesion</button>
+      <button id="logout-btn" class="link-button">Cerrar sesión</button>
     </div>
+  </header>
 
+  <div class="main">
+    <!-- Módulo Conversor CSV -->
     <div class="card">
       <div class="card-header">
-        <h2>Conversor Csv</h2>
-        <p>Seleccione el csv a convertir</p>
+        <h2>Conversor CSV</h2>
+        <p>Seleccione el archivo CSV a convertir</p>
       </div>
       <div class="card-content">
-        <div id="file-selected" class="file-selected" hidden>
-          <div><p>Fichero seleccionado</p></div>
-          <div><p id="file-name"></p></div>
-          <div><button id="convert-btn" class="btn btn-primary">Convertir</button></div>
-          <div><button id="convert-ipsi-btn" class="btn btn-accent">Generar IPSI</button></div>
+        <!-- Fichero seleccionado en una línea -->
+        <div class="file-display-line">
+          <span class="file-label">Archivo:</span>
+          <span id="file-name" class="file-name-placeholder">Ningún archivo seleccionado</span>
         </div>
-        <hr />
-      </div>
-      <div class="card-actions">
-        <input type="file" accept=".csv" id="file-input" hidden />
-        <button id="select-file-btn" class="btn">Seleccionar CSV</button>
+        
+        <!-- Botones en la siguiente línea, siendo el de seleccionar el primero -->
+        <div class="actions-row">
+          <input type="file" accept=".csv" id="file-input" hidden />
+          <button id="select-file-btn" class="btn">Seleccionar CSV</button>
+          <button id="convert-btn" class="btn btn-primary" disabled>Convertir</button>
+          <button id="convert-ipsi-btn" class="btn btn-accent" disabled>Generar IPSI</button>
+        </div>
+
+        <!-- Mensajes debajo de este módulo -->
+        <p id="status-message-csv" class="status" hidden></p>
       </div>
     </div>
 
-    <h1></h1>
-
+    <!-- Módulo AES a CSV -->
     <div class="card">
       <div class="card-header">
-        <h2>Aes - csv</h2>
-        <p>Seleccione el fichero aes a convertir</p>
+        <h2>AES a CSV</h2>
+        <p>Seleccione el archivo AES a convertir</p>
       </div>
       <div class="card-content">
-        <div id="file-aes-selected" class="file-selected" hidden>
-          <div><p>Fichero seleccionado</p></div>
-          <div><p id="file-aes-name"></p></div>
-          <div><button id="convert-aes-btn" class="btn btn-primary">Convertir</button></div>
+        <!-- Fichero seleccionado en una línea -->
+        <div class="file-display-line">
+          <span class="file-label">Archivo:</span>
+          <span id="file-aes-name" class="file-name-placeholder">Ningún archivo seleccionado</span>
         </div>
-        <hr />
-      </div>
-      <div class="card-actions">
-        <input type="file" accept=".aes" id="file-aes-input" hidden />
-        <button id="select-file-aes-btn" class="btn">Seleccionar AES</button>
+        
+        <!-- Botones en la siguiente línea, siendo el de seleccionar el primero -->
+        <div class="actions-row">
+          <input type="file" accept=".aes" id="file-aes-input" hidden />
+          <button id="select-file-aes-btn" class="btn">Seleccionar AES</button>
+          <button id="convert-aes-btn" class="btn btn-primary" disabled>Convertir</button>
+        </div>
+
+        <!-- Mensajes debajo de este módulo -->
+        <p id="status-message-aes" class="status" hidden></p>
       </div>
     </div>
-
-    <p id="status-message" class="status" hidden></p>
   </div>
   <script src="js/app.js"></script>
 </body>
