@@ -132,7 +132,8 @@ body {
   font-size: 0.95rem;
 }
 
-#file-name, #file-aes-name {
+#file-name,
+#file-aes-name {
   font-weight: 600;
   color: var(--tl-blue);
   word-break: break-all;
