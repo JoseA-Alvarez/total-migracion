@@ -3,7 +3,7 @@ const {
   removeSpecialCharacters,
   parseDecimalDot,
   parseDecimalComma,
-  toInt32Rounded,
+  toInt32Truncated,
 } = require('./csvUtils');
 
 /**
@@ -27,7 +27,7 @@ function createTotalLogisticInput(fields) {
 
   const taricNumber = taricNumberRaw;
   const price = parseDecimalDot(priceRaw);
-  const grossWeight = toInt32Rounded(parseDecimalComma(grossWeightRaw));
+  const grossWeight = toInt32Truncated(parseDecimalComma(grossWeightRaw));
   const netWeight = parseDecimalDot(netWeightRaw);
 
   return {
@@ -89,9 +89,9 @@ function groupForConvertCsv(inputs) {
   }
 
   for (const input of grouped) {
-    input.netWeight = toInt32Rounded(input.netWeight);
+    input.netWeight = toInt32Truncated(input.netWeight);
     if (input.netWeight > input.grossWeight) {
-      input.grossWeight = toInt32Rounded(input.netWeight);
+      input.grossWeight = toInt32Truncated(input.netWeight);
     } else if (input.netWeight === 0) {
       input.netWeight = input.grossWeight;
     }

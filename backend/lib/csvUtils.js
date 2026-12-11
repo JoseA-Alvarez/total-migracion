@@ -14,14 +14,31 @@ function taricNumberValidation(taricNumber) {
   return value;
 }
 
+/** Decodifica un buffer CSV en UTF-8 y, si tiene bytes inválidos (p. ej. ANSI/Excel), como Windows-1252 / Latin-1. */
+function decodeCsvBuffer(buffer) {
+  if (!buffer) return '';
+  try {
+    return new TextDecoder('utf-8', { fatal: true }).decode(buffer);
+  } catch {
+    try {
+      return new TextDecoder('windows-1252').decode(buffer);
+    } catch {
+      return buffer.toString('latin1');
+    }
+  }
+}
+
 /**
- * El helper original `CsvUtils.RemoveSpecialCharacters` no estaba disponible
- * en el codigo fuente legacy proporcionado. Esta implementacion evita que la
- * descripcion rompa el CSV de salida (separador ';' y saltos de linea).
+ * Basado en `CsvUtils.RemoveSpecialCharacters` (`legacy/backend/CsvUtils.cs`),
+ * eliminando además tildes y diacríticos (normalizando a su letra base) para
+ * conservar únicamente 0-9, A-Z, a-z, '.', '_' y ' '.
  */
 function removeSpecialCharacters(text) {
-  if (!text) return text;
-  return text.replace(/[;\r\n]/g, ' ').trim();
+  if (text === null || text === undefined) return '';
+  return String(text)
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^0-9A-Za-z._ ]/g, '');
 }
 
 /** Parsea un numero con '.' como separador decimal (equivalente al parseo directo de .NET). */
@@ -46,20 +63,19 @@ function formatEsNumber(value) {
   return rounded.toString().replace('.', ',');
 }
 
-/** Equivalente aproximado a Decimal.ToInt32 (redondeo, mitad al par mas cercano). */
-function toInt32Rounded(value) {
-  const floor = Math.floor(value);
-  const diff = value - floor;
-  if (diff < 0.5) return floor;
-  if (diff > 0.5) return floor + 1;
-  return floor % 2 === 0 ? floor : floor + 1;
+/** Equivalente a Decimal.ToInt32 en .NET (trunca hacia cero descartando decimales). */
+function toInt32Truncated(value) {
+  if (!Number.isFinite(value)) return 0;
+  const normalized = parseFloat(Number(value).toFixed(10));
+  return Math.trunc(normalized) || 0;
 }
 
 module.exports = {
   taricNumberValidation,
+  decodeCsvBuffer,
   removeSpecialCharacters,
   parseDecimalDot,
   parseDecimalComma,
   formatEsNumber,
-  toInt32Rounded,
+  toInt32Truncated,
 };

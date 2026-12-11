@@ -1,7 +1,7 @@
 const { parseMultipartFile } = require('../../lib/multipart');
 const { requireAuth } = require('../../lib/auth');
 const { parseTotalLogisticCsv, groupForConvertCsv } = require('../../lib/totalLogisticInput');
-const { formatEsNumber } = require('../../lib/csvUtils');
+const { formatEsNumber, decodeCsvBuffer } = require('../../lib/csvUtils');
 
 module.exports = async function handler(req, res) {
   if (req.method !== 'POST') {
@@ -13,7 +13,7 @@ module.exports = async function handler(req, res) {
 
   try {
     const { buffer } = await parseMultipartFile(req, 'file');
-    const csvText = buffer.toString('utf-8');
+    const csvText = decodeCsvBuffer(buffer);
 
     const inputs = parseTotalLogisticCsv(csvText);
     const grouped = groupForConvertCsv(inputs);
