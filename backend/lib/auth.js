@@ -1,21 +1,69 @@
+const crypto = require('crypto');
 const jwt = require('jsonwebtoken');
 
-const AUTH_USER = 'pepe';
-const AUTH_PASSWORD = 'pipi';
-const JWT_SECRET = 'total-logistic-dev-secret-change-me';
 const TOKEN_EXPIRATION = '4h';
 
+function getAuthConfig() {
+  return {
+    user: process.env.AUTH_USER || '',
+    password: process.env.AUTH_PASSWORD || '',
+    passwordHash: process.env.AUTH_PASSWORD_HASH || '',
+    jwtSecret: process.env.JWT_SECRET || '',
+  };
+}
+
+function isAuthConfigured() {
+  const { user, password, passwordHash, jwtSecret } = getAuthConfig();
+  return Boolean(user && jwtSecret && (passwordHash || password));
+}
+
+function sha256Digest(value) {
+  return crypto.createHash('sha256').update(String(value)).digest();
+}
+
+function timingSafeEqualStr(a, b) {
+  return crypto.timingSafeEqual(sha256Digest(a), sha256Digest(b));
+}
+
+function verifyScryptHash(password, storedHash) {
+  const parts = String(storedHash).split(':');
+  if (parts.length !== 2) return false;
+  const [salt, hashHex] = parts;
+  if (!salt || !hashHex || !/^[0-9a-f]+$/i.test(hashHex)) return false;
+
+  const expectedBuf = Buffer.from(hashHex, 'hex');
+  if (expectedBuf.length === 0) return false;
+
+  const derivedBuf = crypto.scryptSync(String(password), salt, expectedBuf.length);
+  return crypto.timingSafeEqual(derivedBuf, expectedBuf);
+}
+
 function validateCredentials(username, password) {
-  return username === AUTH_USER && password === AUTH_PASSWORD;
+  if (!isAuthConfigured() || !username || !password) return false;
+  const { user, password: expectedPassword, passwordHash } = getAuthConfig();
+
+  const userMatches = timingSafeEqualStr(username, user);
+  const passwordMatches = passwordHash
+    ? verifyScryptHash(password, passwordHash)
+    : timingSafeEqualStr(password, expectedPassword);
+
+  return userMatches && passwordMatches;
 }
 
 function issueToken(username) {
-  return jwt.sign({ sub: username }, JWT_SECRET, { expiresIn: TOKEN_EXPIRATION });
+  const { jwtSecret } = getAuthConfig();
+  if (!jwtSecret) {
+    throw new Error('JWT_SECRET no configurado');
+  }
+  return jwt.sign({ sub: username }, jwtSecret, { expiresIn: TOKEN_EXPIRATION });
 }
 
 function verifyToken(token) {
+  const { jwtSecret } = getAuthConfig();
+  if (!jwtSecret) return null;
+
   try {
-    return jwt.verify(token, JWT_SECRET);
+    return jwt.verify(token, jwtSecret);
   } catch (err) {
     return null;
   }
@@ -43,4 +91,10 @@ function requireAuth(req, res) {
   return payload;
 }
 
-module.exports = { validateCredentials, issueToken, verifyToken, requireAuth };
+module.exports = {
+  isAuthConfigured,
+  validateCredentials,
+  issueToken,
+  verifyToken,
+  requireAuth,
+};

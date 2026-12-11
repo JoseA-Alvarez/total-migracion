@@ -13,12 +13,13 @@ vercel.json -> configuracion de despliegue (rutas API + estaticos)
 
 ## Autenticacion
 
-No hay base de datos. El acceso esta restringido a un unico usuario, definido directamente en `backend/lib/auth.js`:
+No hay base de datos. El acceso esta restringido a un unico usuario configurado mediante variables de entorno (ver `.env.example`):
 
-- Usuario: `pepe`
-- Contraseña: `pipi`
+- `AUTH_USER`: nombre de usuario
+- `AUTH_PASSWORD` o `AUTH_PASSWORD_HASH`: contraseña o hash `scrypt` (`salt:hash`, recomendado)
+- `JWT_SECRET`: clave secreta aleatoria para firmar los JWT
 
-El login (`POST /api/auth/login`) devuelve un JWT (firmado con una clave definida tambien en `backend/lib/auth.js`) que el frontend guarda en `sessionStorage` y envia como `Authorization: Bearer <token>` en cada peticion de conversion.
+El login (`POST /api/auth/login`) devuelve un JWT que el frontend guarda en `sessionStorage` y envia como `Authorization: Bearer <token>` en cada peticion de conversion.
 
 ## Rutas de la API (identicas al backend legacy)
 
@@ -30,19 +31,20 @@ El login (`POST /api/auth/login`) devuelve un JWT (firmado con una clave definid
 ## Desarrollo local
 
 ```bash
+cp .env.example .env
+# Rellena AUTH_USER, AUTH_PASSWORD (o AUTH_PASSWORD_HASH) y JWT_SECRET en .env
 npm run install:backend
 npm run dev
 ```
 
-Abre `http://localhost:3000` (usuario `pepe` / contraseña `pipi`).
+Abre `http://localhost:3000` e inicia sesion con las credenciales definidas en `.env`.
 
 ## Despliegue en Vercel
 
 1. Sube el repositorio a Git.
 2. Importa el proyecto en Vercel (detectara `vercel.json`).
-3. Deploy.
-
-No se requiere configurar ninguna variable de entorno.
+3. Configura `AUTH_USER`, `AUTH_PASSWORD` (o `AUTH_PASSWORD_HASH`) y `JWT_SECRET` en *Settings -> Environment Variables*.
+4. Deploy.
 
 ## Notas de la migracion
 

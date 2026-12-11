@@ -1,10 +1,27 @@
 (function () {
   const form = document.getElementById('login-form');
   const errorEl = document.getElementById('login-error');
+  const passwordInput = document.getElementById('password');
+  const togglePasswordBtn = document.getElementById('toggle-password');
 
   if (sessionStorage.getItem('tl_token')) {
     window.location.href = 'app.html';
     return;
+  }
+
+  if (togglePasswordBtn && passwordInput) {
+    const eyeIcon = togglePasswordBtn.querySelector('.icon-eye');
+    const eyeOffIcon = togglePasswordBtn.querySelector('.icon-eye-off');
+
+    togglePasswordBtn.addEventListener('click', () => {
+      const showing = passwordInput.type === 'text';
+      passwordInput.type = showing ? 'password' : 'text';
+      togglePasswordBtn.setAttribute('aria-pressed', String(!showing));
+      togglePasswordBtn.setAttribute('aria-label', showing ? 'Mostrar contraseña' : 'Ocultar contraseña');
+      togglePasswordBtn.title = showing ? 'Mostrar contraseña' : 'Ocultar contraseña';
+      if (eyeIcon) eyeIcon.hidden = !showing;
+      if (eyeOffIcon) eyeOffIcon.hidden = showing;
+    });
   }
 
   form.addEventListener('submit', async (event) => {
